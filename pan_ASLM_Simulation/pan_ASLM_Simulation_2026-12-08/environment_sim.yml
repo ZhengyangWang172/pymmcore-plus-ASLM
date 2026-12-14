@@ -1,0 +1,43 @@
+# environment_sim.yml - Python environment of the pan-ASLM simulation (Main code/main_sim.py), 2026-12-04
+#
+# Create it once (Miniforge Prompt or Anaconda Prompt, in the folder of this file):
+#   conda env create -f environment_sim.yml
+# Then:
+#   conda activate aslm-sim
+#   cd "Main code"
+#   python main_sim.py
+#
+# The same versions as the microscope environment (Main code/environment.yml with the changes of
+# docs/environment_suggested.yml), without the hardware packages: nidaqmx and acspy are simulated by
+# Main code/Simulation/modules, and the camera is a Python device of pymmcore-plus, so Micro-Manager is not needed.
+# It is a separate environment; the microscope environment is not changed.
+
+name: aslm-sim
+
+channels:
+  - conda-forge
+
+dependencies:
+  - python=3.14
+
+  # --- Qt / GUI stack (as environment.yml) ---
+  - pyside6=6.11.1
+  - qtpy=2.4.3
+
+  # --- Micro-Manager core bindings (pymmcore-plus and pymmcore-widgets are in the pip part) ---
+  - pymmcore=12.5.0.75.0
+
+  # --- Everything else the project and the calibration tools use ---
+  - numpy
+  - scipy
+  - tifffile
+  - vispy=0.17.0
+  - shapely
+
+  - pip
+  - pip:
+      # qtconsole must come from pip, not conda-forge (the conda-forge build pulls in PyQt5, see environment.yml)
+      - qtconsole==5.7.2
+      # conda-forge does not have these versions (see docs/Python_Environment.txt)
+      - pymmcore-plus==0.18.1
+      - pymmcore-widgets==0.12.1
